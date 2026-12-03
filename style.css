@@ -1,0 +1,57 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #F5F1E8;
+    color: #594638;
+}
+
+#app {
+    max-width: 1200px;
+    margin: auto;
+    padding: 24px;
+}
+
+h1, h2, h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    color: #3D4A36;
+    font-weight: normal;
+}
+
+button {
+    background-color: #3D4A36;
+    color: #FFFCF5;
+    border: 1px solid #3D4A36;
+    border-radius: 4px;
+    padding: 11px 20px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #687657;
+    border-color: #687657;
+}
+
+button:disabled {
+    background-color: #DED9CE;
+    color: #81796C;
+    border-color: #DED9CE;
+    cursor: not-allowed;
+}
+
+input, select {
+    padding: 11px 14px;
+    border: 1px solid #B39B72;
+    border-radius: 4px;
+    background-color: #FFFCF5;
+    color: #594638;
+    font-size: 14px;
+}
+
+input:focus, select:focus {
+    outline: 2px solid #687657;
+}
