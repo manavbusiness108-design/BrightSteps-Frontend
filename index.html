@@ -5,22 +5,46 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BrightSteps</title>
+    <link rel="stylesheet" href="style.css">
     <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
 </head>
 <body>
 
     <div id="app">
 
-        <h1>{{ sitename }}</h1>
+        <header class="site-header">
 
-        <button v-on:click="toggleCart"
-                v-bind:disabled="numberOfItems === 0">
-            Shopping Cart ({{ numberOfItems }})
-        </button>
+    <div class="brand">
+        <h1>BrightSteps</h1>
+        <p>After School Club</p>
+    </div>
+
+    <button class="cart-button"
+            v-on:click="toggleCart"
+            v-bind:disabled="numberOfItems === 0">
+        Shopping Cart ({{ numberOfItems }})
+    </button>
+
+</header>
 
         <div v-if="!displayCart">
 
+            <section class="introduction">
+
+    <p class="motto">Learn · Grow · Discover</p>
+
+    <h2>A brighter future starts here.</h2>
+
     <p>
+        Discover our after-school lessons
+        and develop your potential.
+    </p>
+
+</section>
+
+<div class="lesson-controls"></div>
+
+    <p class="search-bar">
         <input type="text"
                v-model="searchTerm"
                placeholder="Search lessons">
@@ -29,6 +53,7 @@
             Search
         </button>
     </p>
+    </div>
 
     <p>
         Teacher:

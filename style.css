@@ -55,3 +55,82 @@ input, select {
 input:focus, select:focus {
     outline: 2px solid #687657;
 }
+/* Website header */
+
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #3D4A36;
+    padding: 24px 30px;
+    border-bottom: 3px solid #B39B72;
+}
+
+.brand h1 {
+    color: #FFFCF5;
+    font-size: 34px;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+.brand p {
+    color: #D5C29E;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 12px;
+    margin: 8px 0 0;
+}
+
+.cart-button {
+    border: 1px solid #B39B72;
+}
+
+/* Introduction */
+
+.introduction {
+    text-align: center;
+    padding: 45px 20px;
+}
+
+.introduction h2 {
+    font-size: 36px;
+    margin: 15px 0;
+}
+
+.introduction p {
+    line-height: 1.6;
+}
+
+.motto {
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 12px;
+    color: #687657;
+}
+
+/* Search and filter controls */
+
+.lesson-controls {
+    background-color: #FFFCF5;
+    border: 1px solid #D8CBB4;
+    padding: 24px;
+    margin-bottom: 30px;
+}
+
+.lesson-controls p {
+    margin: 10px 0;
+}
+
+.search-bar {
+    display: flex;
+    gap: 10px;
+}
+
+.search-bar input {
+    flex: 1;
+    min-width: 0;
+}
+
+.lesson-controls select {
+    margin: 5px;
+}
