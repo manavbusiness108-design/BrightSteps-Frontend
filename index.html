@@ -21,6 +21,16 @@
         <div v-if="!displayCart">
 
             <p>
+    <input type="text"
+           v-model="searchTerm"
+           placeholder="Search lessons">
+
+    <button v-on:click="searchLessons">
+        Search
+    </button>
+</p>
+
+            <p>
                 Sort by:
 
                 <select v-model="sortType">
@@ -115,6 +125,8 @@
                     displayCart: false,
                     sortType: "price",
                     ascending: true,
+                    searchTerm: "",
+                    searchResults: null,
 
                     order: {
                         name: "",
@@ -138,6 +150,31 @@
 
                     this.lessons = await response.json()
                 },
+
+                async searchLessons() {
+
+    if (this.searchTerm.trim() === "") {
+
+        this.searchResults = null
+
+    } else {
+
+        const url = BASE_URL + "/search/" +
+                    encodeURIComponent(this.searchTerm.trim())
+
+        let response = await fetch(url)
+
+        let results = await response.json()
+
+        this.searchResults = []
+
+        for (let i = 0; i < results.length; i++) {
+            this.searchResults.push(results[i].id)
+        }
+
+    }
+
+},
 
                 imageAddress(lesson) {
                     return BASE_URL + "/" + lesson.image
@@ -265,6 +302,8 @@
                             this.order.name = ""
                             this.order.phone = ""
                             this.displayCart = false
+                            this.searchTerm = ""
+                            this.searchResults = null
 
                             await this.fetchData()
 
@@ -296,31 +335,39 @@
 
                 sortedLessons() {
 
-                    let sorted = []
+    let sorted = []
 
-                    for (let i = 0; i < this.lessons.length; i++) {
-                        sorted.push(this.lessons[i])
-                    }
+    for (let i = 0; i < this.lessons.length; i++) {
 
-                    let type = this.sortType
+        let lesson = this.lessons[i]
 
-                    let ascending = this.ascending
+        if (
+            this.searchResults === null ||
+            this.searchResults.indexOf(lesson.id) !== -1
+        ) {
+            sorted.push(lesson)
+        }
 
-                    return sorted.sort(function(a, b) {
+    }
 
-                        if (a[type] > b[type]) {
-                            return ascending ? 1 : -1
-                        }
+    let type = this.sortType
+    let ascending = this.ascending
 
-                        if (a[type] < b[type]) {
-                            return ascending ? -1 : 1
-                        }
+    return sorted.sort(function(a, b) {
 
-                        return 0
+        if (a[type] > b[type]) {
+            return ascending ? 1 : -1
+        }
 
-                    })
+        if (a[type] < b[type]) {
+            return ascending ? -1 : 1
+        }
 
-                }
+        return 0
+
+    })
+
+}
 
             }
 
