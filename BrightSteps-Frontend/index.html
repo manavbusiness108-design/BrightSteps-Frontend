@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrightSteps</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+
+    <div id="app">
+        <h1>{{ sitename }}</h1>
+
+        <div>
+            <img v-bind:src="lesson.image"
+                 v-bind:alt="lesson.imageAlt"
+                 width="200">
+
+            <h2>{{ lesson.topic }}</h2>
+            <p>Location: {{ lesson.location }}</p>
+            <p>Price: £{{ lesson.price }}</p>
+            <p>Available spaces: {{ lesson.space }}</p>
+        </div>
+    </div>
+
+    <script type="module">
+
+        const {createApp} = Vue
+
+        const myApp = createApp({
+            data() {
+                return {
+                    sitename: "BrightSteps - After School Club",
+
+                    lesson: {
+                        id: 1001,
+                        topic: "Mathematics",
+                        location: "Hendon",
+                        price: 40,
+                        space: 5,
+                        image: "images/maths.jpg",
+                        imageAlt: "Mathematics lesson"
+                    }
+                }
+            }
+        })
+
+        myApp.mount('#app')
+
+    </script>
+
+</body>
+</html>
