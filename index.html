@@ -20,7 +20,32 @@
 
         <div v-if="!displayCart">
 
-            <p>
+    <p>
+        <input type="text"
+               v-model="searchTerm"
+               placeholder="Search lessons">
+
+        <button v-on:click="searchLessons">
+            Search
+        </button>
+    </p>
+
+    <p>
+        Teacher:
+
+        <select v-model="selectedTeacher">
+            <option value="">All Teachers</option>
+
+            <option v-for="teacher in teachers"
+                    v-bind:value="teacher.id">
+                {{ teacher.firstName }} {{ teacher.lastName }}
+            </option>
+
+        </select>
+    </p>
+
+    <p>
+        Sort by:
     <input type="text"
            v-model="searchTerm"
            placeholder="Search lessons">
@@ -127,6 +152,8 @@
                     ascending: true,
                     searchTerm: "",
                     searchResults: null,
+                    teachers: [],
+                    selectedTeacher: "",
 
                     order: {
                         name: "",
@@ -138,8 +165,9 @@
             },
 
             created() {
-                this.fetchData()
-            },
+    this.fetchData()
+    this.fetchTeachers()
+},
 
             methods: {
 
@@ -150,6 +178,37 @@
 
                     this.lessons = await response.json()
                 },
+
+                async fetchTeachers() {
+
+    const url = BASE_URL + "/teachers"
+
+    let response = await fetch(url)
+
+    this.teachers = await response.json()
+
+},
+
+matchesTeacher(lesson) {
+
+    if (this.selectedTeacher === "") {
+        return true
+    }
+
+    for (let i = 0; i < this.teachers.length; i++) {
+
+        let teacher = this.teachers[i]
+
+        if (teacher.id === this.selectedTeacher) {
+
+            return teacher.lessonIDs.indexOf(lesson.id) !== -1
+
+        }
+
+    }
+
+    return false
+},
 
                 async searchLessons() {
 
@@ -304,6 +363,7 @@
                             this.displayCart = false
                             this.searchTerm = ""
                             this.searchResults = null
+                            this.selectedTeacher = ""
 
                             await this.fetchData()
 
@@ -333,7 +393,7 @@
                     return validName && validPhone && this.cart.length > 0
                 },
 
-                sortedLessons() {
+               sortedLessons() {
 
     let sorted = []
 
@@ -341,11 +401,14 @@
 
         let lesson = this.lessons[i]
 
-        if (
+        let matchesSearch =
             this.searchResults === null ||
             this.searchResults.indexOf(lesson.id) !== -1
-        ) {
+
+        if (matchesSearch && this.matchesTeacher(lesson)) {
+
             sorted.push(lesson)
+
         }
 
     }
